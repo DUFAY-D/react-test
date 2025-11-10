@@ -13,7 +13,7 @@ function ProductList() {
   return (
     <ul>
       {products.map((p) => (
-        <ProductItem key={p.id} product={p} />
+        <ProductItem product={p} />
       ))}
     </ul>
   );
