@@ -30,12 +30,7 @@ export const useProducts = () => {
         return () => {
             isMounted = false
         }
-             /*
-          .then((res) => res.json())
-          .then((data) => setProducts(data['data']));
-          */
-      }, []);
-
+      }, [])
 
     return {
         products, isLoading, error
