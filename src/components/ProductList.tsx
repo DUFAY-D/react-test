@@ -1,21 +1,21 @@
-import { useEffect, useState } from "react";
+import { useProducts } from "../utils";
 import ProductItem from "./ProductItem";
 
 function ProductList() {
-  const [products, setProducts] = useState([]);
-
-//   useEffect(() => {
-//     fetch("https://fakerapi.it/api/v2/products?_quantity=10000")
-//       .then((res) => res.json())
-//       .then((data) => setProducts(data['data']));
-//   }, []);
-
+  const {products, isLoading, error} = useProducts()
+  
+  if (isLoading) return <div>...Loading</div>
+  if (error) return <div>{error}</div>
+  
   return (
-    <ul>
-      {products.map((p) => (
-        <ProductItem product={p} />
-      ))}
-    </ul>
+    <div>
+      <ul>
+        {products.map((p) => (
+          <ProductItem product={p} />
+        ))}
+      </ul>
+    </div>
+    
   );
 }
 

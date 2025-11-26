@@ -1,4 +1,6 @@
-function ProductItem({ product }) {
+import React from "react";
+
+const ProductItem = ({ product }: any) => {
   return (
     <li style={{ marginBottom: 10 }}>
       {product.name} – {product.price}€
@@ -6,4 +8,4 @@ function ProductItem({ product }) {
   );
 }
 
-export default ProductItem;
+export default React.memo(ProductItem);
